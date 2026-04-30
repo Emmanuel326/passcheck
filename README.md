@@ -1,45 +1,92 @@
-# passcheck
+# 🔐 passcheck
 
-A password strength analyzer written in **pure x86-64 assembly**.
+> A password strength analyzer written in **pure x86-64 assembly**  
+> No libc. No runtime. No dependencies.  
+> Just raw syscalls running directly on the metal.
 
-No libc. No dependencies. Raw Linux syscalls only.
+---
 
-## Demo
-Enter password: ********
+## ✨ Overview
+
+Every password checker you’ve ever used sits on top of layers:
+
+- Frameworks  
+- Runtimes  
+- Garbage collectors  
+- libc  
+
+**`passcheck` strips all of that away.**
+
+It talks **directly to the Linux kernel**.
+
+Every character comparison, every printed byte, every hidden keypress —  
+written manually in assembly.
+
+No helpers. No safety nets. Just raw control.
+
+---
+
+## 🚀 Features
+
+- ⚡ Pure x86-64 assembly
+- 🧩 Zero dependencies
+- 🔒 Hidden password input (no terminal echo)
+- 📊 Strength analysis with scoring
+- 📉 Extremely small binary
+
+---
+
+## 🖥️ Example
+Enter password:
+
 Analyzing...
-Length:    9
+
+Length: 9
 Uppercase: yes
 Lowercase: yes
-Numbers:   yes
-Symbols:   yes
-Strength:  [██████████]
-Verdict:   VERY STRONG
+Numbers: yes
+Symbols: yes
+Strength: [██████████░░░░░░░░░░]
+Verdict: STRONG
+
+
+
+---
+
+## 🛠️ Build & Run
+
+### Requirements
+
+- `nasm`
+- `ld` (binutils)
+
+### Install
+
+```bash
+# Arch
+sudo pacman -S nasm
+
+# Debian / Ubuntu
+sudo apt install nasm binutils
 
 
 ## Build
 
-```bash
-# requires nasm and ld
+git clone https://github.com/YOURUSERNAME/passcheck
+cd passcheck
 make
+
+Platform
+
+Linux x86-64 only.
+
+Not a limitation — the point.
+
+Run
 ./bin/passcheck
-```
 
-## Why
+License
 
-Most developers have never seen a useful tool written in raw assembly.
-This is what it looks like when you go all the way down.
+MIT
 
-## What it checks
-
-- Password length with weighted scoring
-- Uppercase, lowercase, digit and symbol detection
-- Composite strength score out of 10
-- Color coded output with visual strength bar
-
-## Tech
-
-- Language: x86-64 NASM assembly
-- Syscalls: sys_read, sys_write, sys_exit, sys_ioctl
-- No runtime, no libc, no dependencies
-- Terminal raw mode for hidden password input
 
